@@ -2,34 +2,58 @@
 La clase `GeneralTree` implementa un árbol general (sub-árbol con muchos sub-árboles).
 
 ```mermaid
-graph
-        AG1[María] --> AG2[Carlos]
-        AG1[María] --> AG3[Lucía]
-        AG1[María] --> AG4[Pedro]
-        AG1[María] --> AG5[Sofía]
-        AG2[Carlos] --> AG6[Ana]
-        AG2[Carlos] --> AG7[Javier]
+flowchart TB
+    AG1["María"] --> AG2["Carlos"] & AG3["Lucía"] & AG4["Pedro"] & AG5["Sofía"]
+    AG2 --> AG6["Ana"] & AG7["Javier"]
+
+     AG1:::Pine
+     AG2:::Aqua
+     AG3:::Aqua
+     AG4:::Aqua
+     AG5:::Aqua
+     AG6:::Peach
+     AG7:::Peach
+    classDef Pine stroke-width:1px, stroke-dasharray:none, stroke:#254336, fill:#27654A, color:#FFFFFF
+    classDef Aqua stroke-width:1px, stroke-dasharray:none, stroke:#46EDC8, fill:#DEFFF8, color:#378E7A
+    classDef Peach stroke-width:1px, stroke-dasharray:none, stroke:#FBB35A, fill:#FFEFDB, color:#8F632D
+
+
+
 ```
 
 > [!note]
 > Utiliza internamente una representación binaria donde el primer hijo se almacena en el hijo izquierdo y los hermanos en el hijo derecho.
 
 ```mermaid
-graph
-        AB1[María] --> AB2[Carlos]
-        AB1 -->  AB_null99[ ]
-        AB2[Carlos] --> AB3[Lucía]
-        
-        AB3[Lucía] --> AB_null1[ ]
-        AB3[Lucía] --> AB4[Pedro]
-        AB4[Pedro] --> AB_null2[ ]
-        AB4[Pedro] --> AB5[Sofía]
-        AB5[Sofía] --> AB_null3[ ]
-        AB5[Sofía] --> AB_null4[ ]
-        AB6[Ana] --> AB_null5[ ]
-        AB6[Ana] --> AB7[Javier]
-        AB7[Javier] --> AB_null6[ ]
-        AB7[Javier] --> AB_null7[ ]
+---
+config:
+  layout: fixed
+---
+flowchart TB
+    n1["Maria"] -- hijo --> n2["Carlos"]
+    n1 --> n3[" "]
+    n2 -- hijo --> n4["Ana"]
+    n2 L_n2_n5_0@-- hermano --> n5["Lucia"]
+    n4 -- hijo --> n7[" "]
+    n4 -- hermano --> n8["Javier"]
+    n5 -- hijo --> n9[" "]
+    n5 -- hermano --> n10["Pedro"]
+    n10 -- hijo --> n11[" "]
+    n10 -- hermano --> n12["Sofia"]
+    n12 --> n13[" "] & n14[" "]
+    n1@{ shape: rect}
+     n1:::Pine
+     n2:::Aqua
+     n4:::Peach
+     n5:::Aqua
+     n8:::Peach
+     n10:::Aqua
+     n12:::Aqua
+    classDef Aqua stroke-width:1px, stroke-dasharray:none, stroke:#46EDC8, fill:#DEFFF8, color:#378E7A
+    classDef Peach stroke-width:1px, stroke-dasharray:none, stroke:#FBB35A, fill:#FFEFDB, color:#8F632D
+    classDef Pine stroke-width:1px, stroke-dasharray:none, stroke:#254336, fill:#27654A, color:#FFFFFF
+    L_n2_n5_0@{ curve: linear, animation: none }
+
 ```
 
 ### Clase GeneralTree
