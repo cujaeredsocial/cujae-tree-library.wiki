@@ -1,3 +1,5 @@
+Iteradores
+
 ### Introducción
 Los iteradores proporcionan diferentes estrategias para recorrer los árboles, implementando la interfaz `ITreeIterator`.
 
