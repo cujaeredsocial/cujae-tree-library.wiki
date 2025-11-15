@@ -1,6 +1,4 @@
-# Cujae Tree Library
-
-### Introducción
+·## Introducción
 El paquete `cu.edu.cujae.ceis.tree` proporciona implementaciones de estructuras de datos de árboles en Java. Esta documentación cubre las clases base y conceptos fundamentales.
 
 ### Clase Tree (Abstracta)
