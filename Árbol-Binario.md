@@ -1,5 +1,6 @@
 ### Introducción
 La clase `BinaryTree` implementa un árbol binario donde cada nodo puede tener hasta dos hijos (izquierdo y derecho).
+> [[Ejemplos-Árbol-Binario]]
 
 ### Clase BinaryTree
 
